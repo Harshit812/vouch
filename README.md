@@ -8,6 +8,12 @@ Built with [Expo](https://expo.dev) + Expo Router, with a Skia-powered constella
 visualization of the trust network, booking and payment flows, and an invite-sharing
 loop that mirrors the app's actual growth mechanic.
 
+## Demo
+
+![Demo](docs/demo-preview.gif)
+
+[Watch the full walkthrough (docs/demo.mp4)](docs/demo.mp4)
+
 ## Highlights
 
 - **Invite-only onboarding** — enter an invite code, then a two-stage network
