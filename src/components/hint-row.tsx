@@ -3,6 +3,7 @@ import { View, StyleSheet } from 'react-native';
 
 import { ThemedText } from './themed-text';
 import { ThemedView } from './themed-view';
+import React from 'react';
 
 import { Spacing } from '@/constants/theme';
 

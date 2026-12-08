@@ -24,6 +24,27 @@ export const Colors = {
   },
 } as const;
 
+/**
+ * Always-dark palette for the Vouch demo screens (network, onboarding, listings, booking),
+ * independent of system color scheme — the "night sky" look is the product, not a mode.
+ */
+export const NightSky = {
+  background: '#06070D',
+  backgroundElevated: '#0D0F1C',
+  backgroundCard: '#12142A',
+  text: '#F4F1E8',
+  textSecondary: '#9AA0B4',
+  accent: '#F2B84B',
+  accentDim: '#8A6A2A',
+  accentGlow: '#FFD98C',
+  edge: '#4A4126',
+  edgeActive: '#F2B84B',
+  edgeDim: '#23273A',
+  nodeDim: '#3A3F56',
+  success: '#7CE0B8',
+  star: '#C9D2F2',
+} as const;
+
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Fonts = Platform.select({
