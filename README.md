@@ -10,9 +10,11 @@ loop that mirrors the app's actual growth mechanic.
 
 ## Demo
 
-![Demo](docs/demo-preview.gif)
+[![Watch the demo](https://img.youtube.com/vi/4_zkNfpOlqM/maxresdefault.jpg)](https://www.youtube.com/shorts/4_zkNfpOlqM)
 
-[Watch the full walkthrough (docs/demo.mp4)](docs/demo.mp4)
+▶️ [Watch the full walkthrough on YouTube](https://www.youtube.com/shorts/4_zkNfpOlqM)
+
+![Demo preview](docs/demo-preview.gif)
 
 ## Highlights
 
