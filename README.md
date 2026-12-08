@@ -1,56 +1,80 @@
-# Welcome to your Expo app 👋
+# Vouch
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+An invite-only subletting app where every listing is reachable through a chain of
+real-world trust — you can only book a home from a host you're connected to
+through people who've vouched for each other.
 
-## Get started
+Built with [Expo](https://expo.dev) + Expo Router, with a Skia-powered constellation
+visualization of the trust network, booking and payment flows, and an invite-sharing
+loop that mirrors the app's actual growth mechanic.
 
-1. Install dependencies
+## Highlights
 
-   ```bash
-   npm install
-   ```
+- **Invite-only onboarding** — enter an invite code, then a two-stage network
+  reveal before entering the app.
+- **Constellation network view** — a force-free, deterministic trust graph
+  rendered with `@shopify/react-native-skia`, with pan/zoom-to-path on node
+  selection.
+- **Listings** — photo carousels, host trust-path badges, reviews, and a
+  booking flow with a slide-to-confirm control.
+- **Payment** — saved cards, a slide-to-pay control, and a confetti success
+  screen.
+- **Host profiles**, a **trips** history tab, and an **invite** screen to
+  share your own code and see who you've vouched in.
 
-2. Start the app
+All data is static mock data (`src/data/`) — there's no backend.
 
-   ```bash
-   npx expo start
-   ```
+## Getting started
 
-In the output, you'll find options to open the app in a
+### Prerequisites
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+- [Node.js](https://nodejs.org/) 20+
+- [Xcode](https://developer.apple.com/xcode/) (for iOS Simulator) and/or
+  [Android Studio](https://developer.android.com/studio) (for an Android
+  emulator) — optional if you only want to run in the browser or Expo Go.
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+### Install
 
 ```bash
-npm run reset-project
+git clone https://github.com/<your-username>/vouch.git
+cd vouch
+npm install
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+### Run it
 
-### Other setup steps
+```bash
+npx expo start
+```
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+This opens the Expo CLI. From there you can:
 
-## Learn more
+- Press `i` to open in the **iOS Simulator**
+- Press `a` to open in an **Android emulator**
+- Press `w` to open in your **browser**
+- Scan the QR code with the **Expo Go** app on your phone
 
-To learn more about developing your project with Expo, look at the following resources:
+### Other useful commands
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+```bash
+npx expo start --web     # go straight to the web version
+npx expo lint            # lint
+npx tsc --noEmit         # typecheck
+npx expo export -p web   # produce a static web build in ./dist
+```
 
-## Join the community
+### Try the invite code
 
-Join our community of developers creating universal apps.
+The onboarding screen needs an invite code to get in — try `7F2K9X`
+(Sam vouched you in).
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## Project structure
+
+```
+src/
+  app/            # Expo Router screens (file-based routing)
+  components/     # UI components, grouped by feature
+  data/           # Static mock data (people, listings, vouches, bookings...)
+  lib/            # Pure logic (trust-path BFS, graph layout, host stats)
+  constants/      # Theme (the "night sky" palette) and spacing scale
+```
